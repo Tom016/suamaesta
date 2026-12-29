@@ -44,12 +44,10 @@ $('#waForm')?.addEventListener('submit',e=>{
  if(!name||!note||!consent){if(err){err.hidden=false;err.textContent=text('form_error');}(!name?$('#contactName'):!note?$('#contactNote'):$('#privacyCheck')).focus();return;}
  if(err)err.hidden=true;
  if(!$('#contactEmail').reportValidity())return;
- const email=$('#contactEmail').value.trim(),dt=$('#contactDate').value,tm=$('#contactTime').value;
+ const email=$('#contactEmail').value.trim();
  // Use simple labels to keep the pre-composed message readable in any language.
  const lines=['Sua Maestà — WhatsApp','',text('form_name')+': '+name];
  if(email)lines.push('Email: '+email);
- if(dt)lines.push(text('form_date')+': '+dt);
- if(tm)lines.push(text('form_time')+': '+tm);
  lines.push(text('form_note')+': '+note);
  const link='https://wa.me/390669347396?text='+encodeURIComponent(lines.join('\n'));
  // Direct user-triggered navigation, so mobile apps can intercept the wa.me URL.
